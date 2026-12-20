@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Navbar.css';
 import { useAuth } from '../../store/authContext';
+import { getCurrentRewindYear, getRewindPath } from '../rewind25/rewindConfig';
 
 const Navbar = ({ toggleMenu, hamburgerIsOpen }) => {
     const { authState, logout } = useAuth();
@@ -54,7 +55,7 @@ const Navbar = ({ toggleMenu, hamburgerIsOpen }) => {
                 <Link to="contestanalysis">Contest Analysis</Link>
               </li>
               <li>
-                <Link to="rewind25">Rewind</Link>
+                <Link to={getRewindPath(getCurrentRewindYear())}>Rewind</Link>
               </li>
             </>
           }
