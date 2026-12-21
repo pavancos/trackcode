@@ -5,6 +5,7 @@ import gsap from 'gsap'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../../store/authContext'
+import { getCurrentRewindYear, getRewindPath } from '../../rewind25/rewindConfig'
 
 function Menu({ toggleMenu }) {
     const { authState, logout } = useAuth();    
@@ -53,7 +54,7 @@ function Menu({ toggleMenu }) {
                                 <Link onClick={toggleMenu} to="contestanalysis">Contest Analysis</Link>
                             </li>
                             <li>
-                                <Link onClick={toggleMenu} to="rewind25">Rewind</Link>
+                                <Link onClick={toggleMenu} to={getRewindPath(getCurrentRewindYear())}>Rewind</Link>
                             </li>
                         </>
                     }
