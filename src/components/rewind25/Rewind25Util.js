@@ -1,4 +1,4 @@
-export const fetchRewindData = async usernames => {
+export const fetchRewindData = async (usernames, year) => {
   const params = new URLSearchParams(usernames).toString().toLowerCase()
 
   try {
@@ -12,11 +12,9 @@ export const fetchRewindData = async usernames => {
       throw new Error('Invalid Codechef Username')
     if (data.leetcode?.error) throw new Error('Invalid Leetcode Username')
 
-    const YEAR = 2025
-
     // Process Codechef
     const codechefContests = (data.codechef?.contests || []).filter(
-      c => c.getyear == YEAR
+      c => Number(c.getyear) === year
     )
 
     // Process Codeforces
@@ -30,7 +28,7 @@ export const fetchRewindData = async usernames => {
     }
     const codeforcesContests = (data.codeforces?.contests || []).filter(c => {
       const date = new Date(c.ratingUpdateTimeSeconds * 1000)
-      return date.getFullYear() === YEAR
+      return date.getFullYear() === year
     })
 
     // Process Leetcode
@@ -38,7 +36,7 @@ export const fetchRewindData = async usernames => {
       data.leetcode?.data?.userContestRankingHistory || []
     ).filter(c => {
       const date = new Date(c.contest.startTime * 1000)
-      return date.getFullYear() === YEAR
+      return date.getFullYear() === year
     })
 
     // Normalize and Aggregate
@@ -174,9 +172,8 @@ export const fetchRewindData = async usernames => {
       timeZone: 'Asia/Kolkata'
     })
 
-    let response = await fetch(
-      `https://getdata-contests.vercel.app/rewindUser`,
-      {
+    try {
+      await fetch(`https://getdata-contests.vercel.app/rewindUser`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -184,12 +181,15 @@ export const fetchRewindData = async usernames => {
         body: JSON.stringify({
           usernames: formattedUsernames,
           timestamp: currentTime,
-          rewind:"2025"
+          rewind: String(year)
         })
-      }
-    )
+      })
+    } catch (trackingError) {
+      console.warn('Unable to record rewind generation:', trackingError)
+    }
 
     return {
+      year,
       usernames: formattedUsernames,
       totalProblemsSolved,
       activeMonth,
