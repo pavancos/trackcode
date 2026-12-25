@@ -1,17 +1,23 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchParams, useNavigate, useParams } from 'react-router-dom';
 import { StoryContainer } from './Container';
 import { fetchRewindData } from './Rewind25Util';
+import { getRewindPath, resolveRewindYear } from './rewindConfig';
 
-const RewindStory = () => {
+const RewindStory = ({ year: fixedYear }) => {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
+    const { year: routeYear } = useParams();
+    const rewindYear = resolveRewindYear(fixedYear ?? routeYear);
     const [loading, setLoading] = useState(true);
     const [data, setData] = useState(null);
     const [error, setError] = useState(null);
 
     const handleComplete = useCallback(() => {}, []);
-    const handleClose = useCallback(() => navigate('/rewind25'), [navigate]);
+    const handleClose = useCallback(
+        () => navigate(getRewindPath(rewindYear)),
+        [navigate, rewindYear]
+    );
 
     useEffect(() => {
         const originalStyle = document.body.style.backgroundColor;
@@ -42,7 +48,7 @@ const RewindStory = () => {
         const cc = searchParams.get('codechef') || '';
 
         if (!lc && !cf && !cc) {
-            navigate('/rewind25');
+            navigate(getRewindPath(rewindYear));
             return;
         }
 
@@ -54,17 +60,17 @@ const RewindStory = () => {
                     leetcode: lc,
                     codeforces: cf,
                     codechef: cc
-                });
+                }, rewindYear);
                 setData(result);
             } catch (err) {
                 console.error(err);
-                setError("Failed to generate story. Please try again.");
+                setError(err instanceof Error ? err.message : "Failed to generate story. Please try again.");
             } finally {
                 setLoading(false);
             }
         };
         fetchData();
-    }, [searchParams, navigate]);
+    }, [searchParams, navigate, rewindYear]);
 
     if (loading) {
         return (
@@ -84,7 +90,7 @@ const RewindStory = () => {
             <div className="min-h-[100dvh] bg-black flex flex-col items-center justify-center text-white">
                 <p className="text-red-500 mb-4">{error}</p>
                 <button 
-                    onClick={() => navigate('/rewind25')}
+                    onClick={() => navigate(getRewindPath(rewindYear))}
                     className="px-6 py-2 bg-white text-black rounded-full hover:bg-gray-200 transition-colors"
                 >
                     Back
