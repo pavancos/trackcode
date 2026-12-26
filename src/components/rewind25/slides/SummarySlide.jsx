@@ -52,6 +52,7 @@ import warningIcon from '../../../assets/rewind/warning.svg';
 import rewindLogo from '../../../assets/rewind/rewind25logo.svg';
 
 export const SummarySlide = ({ data }) => {
+  const yearSuffix = String(data.year).slice(-2);
   const [isDownloading, setIsDownloading] = useState(false);
   const [hasDownloaded, setHasDownloaded] = useState(false);
   const [error, setError] = useState(null);
@@ -156,7 +157,7 @@ export const SummarySlide = ({ data }) => {
       const dataUrl = await generateImage();
       if (dataUrl) {
         const link = document.createElement("a");
-        link.download = `TrackCode-Rewind-2025-${data.username}.png`;
+        link.download = `TrackCode-Rewind-${data.year}-${data.username}.png`;
         link.href = dataUrl;
         link.click();
         setHasDownloaded(true);
@@ -180,8 +181,8 @@ export const SummarySlide = ({ data }) => {
 
       if (navigator.share) {
         await navigator.share({
-          title: "My TrackCode Rewind 2025",
-          text: `Check out my coding journey in 2025!\nI solved ${data.totalProblemsSolved} contest problems this year. Here is my Rewind'25: ${window.location.href}\nYou can get yours at ${"https://trackcode.in/rewind25"} \n#TrackCodeRewind`,
+          title: `My TrackCode Rewind ${data.year}`,
+          text: `Check out my coding journey in ${data.year}!\nI solved ${data.totalProblemsSolved} contest problems this year. Here is my Rewind'${yearSuffix}: ${window.location.href}\nYou can get yours at ${window.location.origin}/rewind/${data.year} \n#TrackCodeRewind`,
         });
       } else {
         // Fallback for desktop/unsupported browsers
@@ -232,7 +233,7 @@ export const SummarySlide = ({ data }) => {
             <div className="flex justify-between items-center border-b border-neutral-700 pb-2">
                 <h1 className="text-2xl font-serif italic text-white">TrackCode</h1>
                 <p className="text-base font-mono text-neutral-400">Rewind 
-                  <span className={`${rewindColor}`}>'25</span>
+                  <span className={`${rewindColor}`}>&apos;{yearSuffix}</span>
                 </p>
             </div>
 
