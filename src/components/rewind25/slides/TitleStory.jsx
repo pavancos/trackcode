@@ -47,7 +47,7 @@ export const TitleSlide = ({ data }) => {
         </motion.div>
 
         <TextAnimation
-          text={`2025.`}
+          text={`${data.year}.`}
           className='text-8xl font-serif pb-1 text-white mb-4 tracking-tighter'
           delay={0.5}
         />
