@@ -51,8 +51,10 @@ function App() {
         { path: 'play', element: <PlayGround /> },
         { path: 'contestanalysis', element: <ContestAnalysis /> },
         { path: 'rewind24', element: <Rewind /> },
-        { path: 'rewind25', element: <Rewind25 /> },
-        { path: 'rewind25/story', element: <RewindStory /> },
+        { path: 'rewind/:year', element: <Rewind25 /> },
+        { path: 'rewind/:year/story', element: <RewindStory /> },
+        { path: 'rewind25', element: <Rewind25 year={2025} /> },
+        { path: 'rewind25/story', element: <RewindStory year={2025} /> },
         { path: 'login', element: <Login /> },
       ]
     },
