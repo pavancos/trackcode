@@ -6,9 +6,11 @@ import StudentTable from "./StudentTable";
 import { combineContests } from "./StudentUtil/chartUtils";
 import { set } from "react-ga";
 import { BE_VM } from "../../config";
+import { getCurrentRewindYear, getRewindPath } from "../rewind25/rewindConfig";
 const Student = () => {
     let { rollNo } = useParams();
     const navigate = useNavigate();
+    const rewindYear = getCurrentRewindYear();
     const [studentInfo, setStudentInfo] = useState(null);
     const [isFetched, setIsFetched] = useState(false);
     const [error, setError] = useState(null);
@@ -136,7 +138,7 @@ const Student = () => {
                             if (studentInfo.leetcode?.username) params.append('leetcode', studentInfo.leetcode.username);
                             if (studentInfo.codeforces?.username) params.append('codeforces', studentInfo.codeforces.username);
                             if (studentInfo.codechef?.username) params.append('codechef', studentInfo.codechef.username);
-                            navigate(`/rewind25/story?${params.toString()}`);
+                            navigate(`${getRewindPath(rewindYear, true)}?${params.toString()}`);
                         }}
                         className={`
                             w-full mt-4 text-white 
@@ -146,7 +148,7 @@ const Student = () => {
                             transition duration-700 ease-in-out
                         `}
                     >
-                        View Rewind '25
+                        View Rewind {rewindYear}
                     </button>
                 </div>
                 <div className="w-[500px] h-[300px] rounded-xl mr-3 my-3 ">
