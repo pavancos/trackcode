@@ -1,12 +1,10 @@
 export const REWIND_START_YEAR = 2025;
 
 export const getCurrentRewindYear = () => {
-  const currentYear = new Date().getFullYear();
+  const now = new Date();
+  const latestYear = now.getFullYear() - (now.getMonth() === 11 ? 0 : 1);
 
-  return Math.max(
-    REWIND_START_YEAR,
-    currentYear - (currentYear > REWIND_START_YEAR + 1 ? 1 : 0)
-  );
+  return Math.max(REWIND_START_YEAR, latestYear);
 };
 
 export const getRewindPath = (year, story = false) =>
