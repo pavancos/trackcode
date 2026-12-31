@@ -4,7 +4,8 @@ import App from './App.jsx'
 import './index.css'
 import ReactGA from 'react-ga4'
 import { HelmetProvider } from 'react-helmet-async'
-ReactGA.initialize(import.meta.env.VITE_GA_MEASUREMENT_ID)
+const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID
+if (measurementId) ReactGA.initialize(measurementId)
 ReactDOM.createRoot(document.getElementById('root')).render(
   <HelmetProvider>
       <App />

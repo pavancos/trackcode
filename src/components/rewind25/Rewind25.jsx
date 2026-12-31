@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import rewindLogo from '../../assets/rewind/rewind25logo.svg';
 import rewindLogoOld from '../../assets/rewind/rewindlogo.svg';
 import leftArrow from '../../assets/left-arrow.svg';
+import { getRewindPath, resolveRewindYear } from './rewindConfig';
 
-const Rewind25 = () => {
+const Rewind25 = ({ year: fixedYear }) => {
   const navigate = useNavigate();
+  const { year: routeYear } = useParams();
+  const rewindYear = resolveRewindYear(fixedYear ?? routeYear);
   const [usernames, setUsernames] = useState({
     leetcode: '',
     codeforces: '',
@@ -74,16 +77,16 @@ const Rewind25 = () => {
     if (usernames.codeforces) params.append('codeforces', usernames.codeforces);
     if (usernames.codechef) params.append('codechef', usernames.codechef);
     
-    navigate(`/rewind25/story?${params.toString()}`);
+    navigate(`${getRewindPath(rewindYear, true)}?${params.toString()}`);
   };
 
   return (
     <div className="min-h-[100dvh] w-full bg-black flex flex-col items-center justify-center p-6 text-white overflow-hidden font-sans relative overscroll-none">
         <Helmet>
-            <title>Rewind '25 | TrackCode</title>
-            <meta name="description" content="Unwrap your 2025 Competitive Programming journey. Visualize your stats from LeetCode, Codeforces, and CodeChef." />
-            <meta property="og:title" content="Rewind '25 | TrackCode" />
-            <meta property="og:description" content="Unwrap your 2025 Competitive Programming journey. Visualize your stats from LeetCode, Codeforces, and CodeChef." />
+            <title>Rewind &apos;{String(rewindYear).slice(-2)} | Track Code</title>
+            <meta name="description" content={`Unwrap your ${rewindYear} Competitive Programming journey. Visualize your stats from LeetCode, Codeforces, and CodeChef.`} />
+            <meta property="og:title" content={`Rewind '${String(rewindYear).slice(-2)} | Track Code`} />
+            <meta property="og:description" content={`Unwrap your ${rewindYear} Competitive Programming journey. Visualize your stats from LeetCode, Codeforces, and CodeChef.`} />
             <meta name="theme-color" content="#000000" />
         </Helmet>
 
@@ -110,8 +113,8 @@ const Rewind25 = () => {
                 <img src={rewindLogo} alt="Rewind Logo" className="w-18 mb-6" />
                 <img src={rewindLogo} alt="Rewind Logo" className="w-18 mb-6" />
             </div>
-          <h1 className="text-5xl md:text-7xl mb-3 tracking-tight">Rewind '25</h1>
-          <p className="text-neutral-400 font-sans tracking-widest text-sm uppercase">Your 2025 CP Journey Unwrapped by Trackcode</p>
+          <h1 className="text-5xl md:text-7xl mb-3 tracking-tight">Rewind &apos;{String(rewindYear).slice(-2)}</h1>
+          <p className="text-neutral-400 font-sans tracking-widest text-sm uppercase">Your {rewindYear} CP Journey Unwrapped by Trackcode</p>
         </motion.div>
 
         <form onSubmit={handleSubmit} className="space-y-4 w-full max-w-xs mx-auto">

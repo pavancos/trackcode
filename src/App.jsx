@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
 import './App.css';
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, Navigate, Outlet, RouterProvider, useLocation, useParams } from 'react-router-dom';
 import BatchReport from './components/batchReport/BatchReport';
 import Batch from './components/batchReport/Batch';
 import RefreshDB from './components/refreshdb/RefreshDB';
@@ -18,11 +17,31 @@ import Dashboard from './components/super/Dashboard';
 import { AuthProvider } from './store/authContext';
 import ProtectedRoutes from './components/protectedroutes/ProtectedRoute';
 import StudentConfig from './components/super/studentconfig/StudentConfig';
-import { ToastBar, Toaster } from 'react-hot-toast';
+import { Toaster } from 'react-hot-toast';
 import ViewConfig from './components/super/viewconfig/ViewConfig';
 import NotFound from './components/NotFound';
 import Rewind25 from './components/rewind25/Rewind25';
 import RewindStory from './components/rewind25/RewindStory';
+import { getCurrentRewindYear, getRewindPath } from './components/rewind25/rewindConfig';
+
+const RewindGate = () => {
+  const { year } = useParams();
+  const location = useLocation();
+  const requestedYear = Number(year);
+  const latestAvailableYear = getCurrentRewindYear();
+
+  if (Number.isInteger(requestedYear) && requestedYear > latestAvailableYear) {
+    return (
+      <Navigate
+        to={`${getRewindPath(latestAvailableYear, location.pathname.endsWith('/story'))}${location.search}`}
+        replace
+      />
+    );
+  }
+
+  return <Outlet />;
+};
+
 function App() {
   const router = createBrowserRouter([
     {
@@ -51,8 +70,16 @@ function App() {
         { path: 'play', element: <PlayGround /> },
         { path: 'contestanalysis', element: <ContestAnalysis /> },
         { path: 'rewind24', element: <Rewind /> },
-        { path: 'rewind25', element: <Rewind25 /> },
-        { path: 'rewind25/story', element: <RewindStory /> },
+        {
+          path: 'rewind/:year',
+          element: <RewindGate />,
+          children: [
+            { index: true, element: <Rewind25 /> },
+            { path: 'story', element: <RewindStory /> }
+          ]
+        },
+        { path: 'rewind25', element: <Navigate to="/rewind/2025" replace /> },
+        { path: 'rewind25/story', element: <Navigate to="/rewind/2025/story" replace /> },
         { path: 'login', element: <Login /> },
       ]
     },
